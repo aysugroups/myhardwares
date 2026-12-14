@@ -15,6 +15,7 @@ const PRODUCT_SELECT = `
 
 export interface ProductQuery {
   categorySlug?: string
+  subcategorySlug?: string
   brandId?: string
   search?: string
   minPrice?: number
@@ -53,6 +54,11 @@ export const productService = {
     if (q.categorySlug) {
       const { data: cat } = await supabase.from('categories').select('id').eq('slug', q.categorySlug).maybeSingle()
       if (cat) query = query.eq('category_id', cat.id)
+      else return { items: [], total: 0 }
+    }
+    if (q.subcategorySlug) {
+      const { data: sub } = await supabase.from('subcategories').select('id').eq('slug', q.subcategorySlug).maybeSingle()
+      if (sub) query = query.eq('subcategory_id', sub.id)
       else return { items: [], total: 0 }
     }
     if (q.brandId) query = query.eq('brand_id', q.brandId)
