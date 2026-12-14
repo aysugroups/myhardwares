@@ -5,7 +5,6 @@ import { ChevronLeft, Upload, Star, Trash2, Loader2, Plus } from 'lucide-react'
 import { toast } from 'sonner'
 import { productAdminService } from '@/services/productAdminService'
 import { recommendationService } from '@/services/recommendationService'
-import { recommendationService } from '@/services/recommendationService'
 import { categoryService } from '@/services/categoryService'
 import { brandService } from '@/services/brandService'
 import { storageService } from '@/services/storageService'
@@ -54,8 +53,6 @@ export default function ProductForm() {
   const [productId, setProductId] = useState<string | null>(id || null)
   const [recommendationRows, setRecommendationRows] = useState<any[]>([])
   const [recommendationChoice, setRecommendationChoice] = useState('')
-  const [recommendationRows, setRecommendationRows] = useState<any[]>([])
-  const [recommendationChoice, setRecommendationChoice] = useState('')
   const [recommendationSaving, setRecommendationSaving] = useState(false)
 
   const { data: categories = [], isError: catError } = useQuery({
@@ -94,17 +91,6 @@ export default function ProductForm() {
       }
     },
     enabled: Boolean(form?.category_id),
-  })
-
-  const { data: recommendationProducts = [] } = useQuery({
-    queryKey: ['admin-recommendation-products', 'published'],
-    queryFn: async () => (await productAdminService.list({ status: 'published', pageSize: 100 })).items,
-  })
-
-  const { data: existingRecommendations = [] } = useQuery({
-    queryKey: ['admin-product-recommendations', id],
-    queryFn: () => id ? recommendationService.forAdminSource(id) : Promise.resolve([]),
-    enabled: editing,
   })
 
   const { data: recommendationProducts = [] } = useQuery({
