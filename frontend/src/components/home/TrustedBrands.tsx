@@ -4,7 +4,7 @@ import { Reveal } from '@/components/common/Reveal'
 
 export function TrustedBrands() {
   const { data: brands = [] } = useQuery({ queryKey: ['brands'], queryFn: () => brandService.list() })
-  const verifiedBrands = brands.filter((b: any) => b.is_active)
+  const verifiedBrands = brands.filter((b: any) => b.is_active && typeof b.logo_url === 'string' && b.logo_url.trim().length > 0)
   if (!verifiedBrands.length) return null
   return (
     <section className="container-x py-14">
@@ -15,7 +15,7 @@ export function TrustedBrands() {
       <div className="flex flex-wrap items-center justify-center gap-4 md:gap-6">
         {verifiedBrands.map((b: any) => (
           <div key={b.id} className="card px-6 py-4 flex items-center justify-center min-w-[140px] h-20 grayscale hover:grayscale-0 transition-all">
-            {b.logo_url ? <img src={b.logo_url} alt={b.name} className="max-h-10 object-contain" /> : <span className="font-heading font-semibold text-ink-muted">{b.name}</span>}
+            <img src={b.logo_url} alt={b.name} className="max-h-10 object-contain" />
           </div>
         ))}
       </div>
