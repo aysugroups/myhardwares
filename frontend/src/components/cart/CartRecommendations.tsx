@@ -21,7 +21,17 @@ export function CartRecommendations() {
   const cartSubtotal = items.reduce((sum, item) => sum + effectivePrice(item.product) * item.quantity, 0)
   const selectedProducts = available.filter((p: any) => selected[p.id] ?? true)
   const addOnTotal = selectedProducts.reduce((sum: number, p: any) => sum + effectivePrice(p), 0)
-  const bundleTotal = cartSubtotal + addOnTotal
+  const now = Date.now()
+  const offerSavings = selectedProducts.reduce((sum: number, p: any) => {
+    const starts = p.offer_starts_at ? new Date(p.offer_starts_at).getTime() : 0
+    const ends = p.offer_ends_at ? new Date(p.offer_ends_at).getTime() : Number.POSITIVE_INFINITY
+    if (!p.offer_type || p.offer_type === 'none' || now < starts || now > ends) return sum
+    const price = effectivePrice(p)
+    const value = Number(p.offer_value || 0)
+    const saving = p.offer_type === 'percentage' ? price * Math.min(100, value) / 100 : Math.min(price, value)
+    return sum + Math.max(0, saving)
+  }, 0)
+  const bundleTotal = Math.max(0, cartSubtotal + addOnTotal - offerSavings)
 
   if (!available.length) return null
 
@@ -49,7 +59,9 @@ export function CartRecommendations() {
             <span className="min-w-0 flex-1">
               <span className="block text-sm font-medium line-clamp-2">{p.name}</span>
               {p.brand?.name && <span className="block text-xs text-ink-muted mt-0.5">{p.brand.name}</span>}
-              <span className="block text-brand font-semibold mt-1">{formatINR(effectivePrice(p))}</span>
+              <span className="block text-brand font-semibold mt-1">{formatINR(Math.max(0, effectivePrice(p) - (p.offer_type === 'percentage' ? effectivePrice(p) * Number(p.offer_value || 0) / 100 : p.offer_type === 'fixed' ? Number(p.offer_value || 0) : 0)))}</span>
+              {p.offer_type && p.offer_type !== 'none' && (p.offer_starts_at ? now >= new Date(p.offer_starts_at).getTime() : true) && (p.offer_ends_at ? now <= new Date(p.offer_ends_at).getTime() : true) && <span className="block text-xs text-emerald-700 mt-0.5">{p.offer_label || (p.offer_type === 'percentage' ? String(p.offer_value) + '% bundle offer' : '₹' + String(p.offer_value) + ' bundle offer')}</span>}
+              {p.recommendation_type && <span className="block text-[11px] text-ink-muted mt-0.5">{({ complete_setup: 'Complete your setup', frequently_bought_together: 'Frequently bought together', compatible_accessory: 'Compatible accessory', similar_product: 'You may also like' } as Record<string, string>)[p.recommendation_type] || 'Recommended for you'}</span>}
               <span className="block text-xs text-emerald-700 mt-1">{p.stock} available</span>
             </span>
           </button>
@@ -60,8 +72,9 @@ export function CartRecommendations() {
         <div className="flex items-center gap-2 font-semibold text-sm"><ShoppingBag className="w-4 h-4 text-brand" /> Your bundle summary</div>
         <div className="flex justify-between gap-3 text-sm"><span className="text-ink-muted">Current cart</span><span>{formatINR(cartSubtotal)}</span></div>
         <div className="flex justify-between gap-3 text-sm"><span className="text-ink-muted">Selected add-ons ({selectedProducts.length})</span><span>{formatINR(addOnTotal)}</span></div>
+        {offerSavings > 0 && <div className="flex justify-between gap-3 text-sm text-emerald-700"><span>Bundle savings</span><span>−{formatINR(offerSavings)}</span></div>}
         <div className="border-t border-line pt-2 flex justify-between gap-3 font-bold"><span>Cart + selected items</span><span className="text-brand text-lg">{formatINR(bundleTotal)}</span></div>
-        <p className="text-xs text-ink-muted">Estimated merchandise total, before delivery charges and taxes if applicable. Prices are taken from the live catalogue; no bundle discount is assumed.</p>
+        <p className="text-xs text-ink-muted">Estimated merchandise total, before delivery charges and taxes if applicable. Final offer eligibility and pricing are revalidated securely at checkout.</p>
       </div>
 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
