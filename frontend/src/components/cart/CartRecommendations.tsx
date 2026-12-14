@@ -53,14 +53,20 @@ export function CartRecommendations() {
       <div className="grid sm:grid-cols-2 gap-3">
         {available.map((p: any) => {
           const checked = selected[p.id] ?? true
+          const offerStarts = p.offer_starts_at ? new Date(p.offer_starts_at).getTime() : 0
+          const offerEnds = p.offer_ends_at ? new Date(p.offer_ends_at).getTime() : Number.POSITIVE_INFINITY
+          const offerActive = Boolean(p.offer_type && p.offer_type !== 'none' && now >= offerStarts && now <= offerEnds)
+          const basePrice = effectivePrice(p)
+          const offerValue = Number(p.offer_value || 0)
+          const offeredPrice = offerActive ? Math.max(0, basePrice - (p.offer_type === 'percentage' ? basePrice * Math.min(100, offerValue) / 100 : Math.min(basePrice, offerValue))) : basePrice
           return <button type="button" key={p.id} onClick={() => toggle(p.id)} aria-pressed={checked} className={'text-left flex gap-3 p-3 rounded-xl border transition-colors ' + (checked ? 'border-brand bg-brand-light/30' : 'border-line bg-white')}>
             <span className={'w-5 h-5 rounded-md border flex items-center justify-center shrink-0 mt-0.5 ' + (checked ? 'bg-brand border-brand text-white' : 'border-gray-300')}>{checked && <Check className="w-3.5 h-3.5" />}</span>
             <img src={p.primary_image || '/logo-icon.png'} alt={p.name} className="w-16 h-16 rounded-lg object-cover bg-warm shrink-0" />
             <span className="min-w-0 flex-1">
               <span className="block text-sm font-medium line-clamp-2">{p.name}</span>
               {p.brand?.name && <span className="block text-xs text-ink-muted mt-0.5">{p.brand.name}</span>}
-              <span className="block text-brand font-semibold mt-1">{formatINR(Math.max(0, effectivePrice(p) - (p.offer_type === 'percentage' ? effectivePrice(p) * Number(p.offer_value || 0) / 100 : p.offer_type === 'fixed' ? Number(p.offer_value || 0) : 0)))}</span>
-              {p.offer_type && p.offer_type !== 'none' && (p.offer_starts_at ? now >= new Date(p.offer_starts_at).getTime() : true) && (p.offer_ends_at ? now <= new Date(p.offer_ends_at).getTime() : true) && <span className="block text-xs text-emerald-700 mt-0.5">{p.offer_label || (p.offer_type === 'percentage' ? String(p.offer_value) + '% bundle offer' : '₹' + String(p.offer_value) + ' bundle offer')}</span>}
+              <span className="block text-brand font-semibold mt-1">{formatINR(offeredPrice)}</span>
+              {offerActive && <span className="block text-xs text-emerald-700 mt-0.5">{p.offer_label || (p.offer_type === 'percentage' ? String(p.offer_value) + '% bundle offer' : '₹' + String(p.offer_value) + ' bundle offer')}</span>}
               {p.recommendation_type && <span className="block text-[11px] text-ink-muted mt-0.5">{({ complete_setup: 'Complete your setup', frequently_bought_together: 'Frequently bought together', compatible_accessory: 'Compatible accessory', similar_product: 'You may also like' } as Record<string, string>)[p.recommendation_type] || 'Recommended for you'}</span>}
               <span className="block text-xs text-emerald-700 mt-1">{p.stock} available</span>
             </span>
