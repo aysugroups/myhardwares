@@ -29,4 +29,4 @@ jobs:
       - name: Build production bundle
         run: npm run build
       - name: Type-check TypeScript
-        run: npx tsc --noEmit -p tsconfig.json
+        run: npx tsc --noEmit -p tsconfig.json --lib ES2021,DOM,DOM.Iterable
