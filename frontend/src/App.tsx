@@ -45,6 +45,7 @@ import AdminCoupons from '@/pages/admin/AdminCoupons'
 import AdminBanners from '@/pages/admin/AdminBanners'
 import AdminAnalytics from '@/pages/admin/AdminAnalytics'
 import AdminSettings from '@/pages/admin/AdminSettings'
+import AdminRecommendations from '@/pages/admin/AdminRecommendations'
 
 export default function App() {
   const init = useAuthStore((s) => s.init)
@@ -119,6 +120,7 @@ export default function App() {
         <Route path="banners" element={<AdminBanners />} />
         <Route path="analytics" element={<AdminAnalytics />} />
         <Route path="settings" element={<AdminSettings />} />
+        <Route path="recommendations" element={<AdminRecommendations />} />
       </Route>
     </Routes>
   )
