@@ -8,6 +8,9 @@ import { Skeleton } from '@/components/ui/Skeleton'
 export function CategoryStrip() {
   const { data: categories = [], isLoading } = useQuery({ queryKey: ['categories'], queryFn: () => categoryService.list() })
 
+  const primaryCategories = categories.filter((c: any) => ['door-hardware', 'cabinet-hardware', 'wardrobe-kitchen-hardware', 'kitchen-appliances'].includes(c.slug))
+  const displayCategories = primaryCategories.length === 4 ? primaryCategories : categories.slice(0, 4)
+
   return (
     <section className="container-x py-16 md:py-20">
       <Reveal className="flex items-end justify-between mb-8">
@@ -24,7 +27,7 @@ export function CategoryStrip() {
         <p className="text-ink-muted">Categories will appear here once added in the admin panel.</p>
       ) : (
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-          {categories.filter((c: any) => ['door-hardware', 'cabinet-hardware', 'wardrobe-kitchen-hardware', 'kitchen-appliances'].includes(c.slug)).map((c: any, i: number) => (
+          {displayCategories.map((c: any, i: number) => (
             <Reveal key={c.id} delay={i * 60}>
               <Link to={`/category/${c.slug}`} className="group block relative rounded-2xl overflow-hidden aspect-[4/5] bg-warm border border-gray-100" data-testid={`category-card-${c.slug}`}>
                 {c.image_url && <img src={c.image_url} alt={c.name} loading="lazy" className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />}
