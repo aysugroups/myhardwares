@@ -95,7 +95,18 @@ export default function ProductForm() {
 
   const { data: recommendationProducts = [] } = useQuery({
     queryKey: ['admin-recommendation-products', 'published'],
-    queryFn: async () => (await productAdminService.list({ status: 'published', pageSize: 100 })).items,
+    queryFn: async () => {
+      const all: any[] = []
+      let page = 1
+      let total = 0
+      do {
+        const result = await productAdminService.list({ status: 'published', page, pageSize: 100 })
+        all.push(...result.items)
+        total = result.total
+        page += 1
+      } while (all.length < total && page <= 100)
+      return all
+    },
   })
 
   const { data: existingRecommendations = [] } = useQuery({
