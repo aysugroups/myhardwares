@@ -93,7 +93,7 @@ export default function ProductForm() {
     enabled: Boolean(form?.category_id),
   })
 
-  const { data: recommendationProducts = [] } = useQuery({
+  const { data: recommendationProducts = [], isLoading: recommendationProductsLoading, isError: recommendationProductsError, error: recommendationProductsQueryError } = useQuery({
     queryKey: ['admin-recommendation-products', 'published'],
     queryFn: async () => {
       const all: any[] = []
@@ -163,6 +163,45 @@ export default function ProductForm() {
       [k]: v,
       ...(k === 'name' && !editing ? { slug: slugify(v || '') } : {}),
     }))
+
+  const addRecommendation = async () => {
+    if (!recommendationChoice) {
+      toast.error('Select a published product first.')
+      return
+    }
+    const selected = recommendationProducts.find((p: any) => p.id === recommendationChoice)
+    if (!selected) {
+      toast.error('That product is no longer available. Refresh the product list and try again.')
+      return
+    }
+    const nextRows = [...recommendationRows, {
+      recommended_product_id: recommendationChoice,
+      recommendation_type: 'complete_setup',
+      offer_type: 'none',
+      offer_value: '',
+      offer_label: '',
+      offer_starts_at: '',
+      offer_ends_at: '',
+      is_active: true,
+    }]
+    if (editing && id) {
+      setRecommendationSaving(true)
+      try {
+        await recommendationService.saveForSource(id, nextRows)
+        setRecommendationRows(nextRows)
+        setRecommendationChoice('')
+        toast.success('Recommendation saved to this product.')
+      } catch (e: any) {
+        toast.error(e.message || 'Could not save recommendation. Please try again.')
+      } finally {
+        setRecommendationSaving(false)
+      }
+      return
+    }
+    setRecommendationRows(nextRows)
+    setRecommendationChoice('')
+    toast.success('Recommendation added. It will be saved when you create the product.')
+  }
 
   const buildPayload = () => {
     const specsObj: Record<string, string> = {}
@@ -690,8 +729,45 @@ export default function ProductForm() {
         <div className="lg:col-span-3 card p-6 space-y-4">
           <div><h3 className="font-heading font-semibold text-ink">Product Recommendations & Offers</h3><p className="text-xs text-ink-muted mt-1">Configure related products and bundle offers now. These settings stay attached to this product when you edit it later.</p></div>
           <div className="grid sm:grid-cols-[1fr_auto] gap-3 items-end">
-            <Field label="Add related product"><select value={recommendationChoice} onChange={(e) => setRecommendationChoice(e.target.value)} className="input-field"><option value="">Select a published product</option>{recommendationProducts.filter((p: any) => p.id !== (id || productId) && !recommendationRows.some((r) => r.recommended_product_id === p.id)).map((p: any) => <option key={p.id} value={p.id}>{p.name} · ₹{Number(p.sale_price || p.price).toLocaleString('en-IN')}</option>)}</select></Field>
-            <Button type="button" variant="secondary" disabled={!recommendationChoice} onClick={() => { setRecommendationRows((rows) => [...rows, { recommended_product_id: recommendationChoice, recommendation_type: 'complete_setup', offer_type: 'none', offer_value: '', offer_label: '', offer_starts_at: '', offer_ends_at: '', is_active: true }]); setRecommendationChoice('') }}><Plus className="w-4 h-4" /> Add recommendation</Button>
+            <Field label="Add related product">
+              <select
+                value={recommendationChoice}
+                onChange={(e) => setRecommendationChoice(e.target.value)}
+                className="input-field"
+                disabled={recommendationProductsLoading || recommendationProductsError || recommendationProducts.length === 0}
+              >
+                <option value="">
+                  {recommendationProductsLoading
+                    ? 'Loading published products…'
+                    : recommendationProductsError
+                      ? 'Could not load products'
+                      : recommendationProducts.filter((p: any) => p.id !== (id || productId) && !recommendationRows.some((r) => r.recommended_product_id === p.id)).length === 0
+                        ? 'No other published products available'
+                        : 'Select a published product'}
+                </option>
+                {recommendationProducts
+                  .filter((p: any) => p.id !== (id || productId) && !recommendationRows.some((r) => r.recommended_product_id === p.id))
+                  .map((p: any) => (
+                    <option key={p.id} value={p.id}>
+                      {p.name} · ₹{Number(p.sale_price || p.price).toLocaleString('en-IN')}
+                    </option>
+                  ))}
+              </select>
+              {recommendationProductsError && (
+                <p className="text-xs text-red-600 mt-1">
+                  {recommendationProductsQueryError instanceof Error ? recommendationProductsQueryError.message : 'Product list could not be loaded.'}
+                </p>
+              )}
+            </Field>
+            <Button
+              type="button"
+              variant="secondary"
+              disabled={!recommendationChoice || recommendationSaving}
+              loading={recommendationSaving}
+              onClick={addRecommendation}
+            >
+              <Plus className="w-4 h-4" /> Add recommendation
+            </Button>
           </div>
           {recommendationRows.length === 0 ? <p className="text-sm text-ink-muted bg-warm rounded-lg p-4">No recommendations configured. Add compatible accessories, frequently bought together items or similar products.</p> : <div className="space-y-3">{recommendationRows.map((row, index) => { const product = recommendationProducts.find((p: any) => p.id === row.recommended_product_id); return <div key={row.recommended_product_id} className="border border-line rounded-xl p-4 space-y-3">
             <div className="flex items-center justify-between gap-3"><div className="min-w-0"><p className="font-medium text-sm truncate">{product?.name || row.recommended?.name || 'Selected product'}</p><p className="text-xs text-ink-muted">₹{Number(product?.sale_price || product?.price || row.recommended?.price || 0).toLocaleString('en-IN')}</p></div><button type="button" onClick={() => setRecommendationRows((rows) => rows.filter((_, i) => i !== index))} className="text-red-500 text-xs hover:underline">Remove</button></div>
