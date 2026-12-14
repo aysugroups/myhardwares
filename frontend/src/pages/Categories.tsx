@@ -19,12 +19,12 @@ export default function Categories() {
           <p className="text-ink-muted mt-1">Find the right hardware, faster.</p>
         </Reveal>
         {isLoading ? (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">{Array.from({ length: 8 }).map((_, i) => <Skeleton key={i} className="aspect-[4/3]" />)}</div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">{Array.from({ length: 8 }).map((_, i) => <Skeleton key={i} className="aspect-[4/3]" />)}</div>
         ) : categories.length === 0 ? (
           <EmptyState icon={LayoutGrid} title="No categories yet" description="Categories added in the admin panel will appear here." />
         ) : (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
-            {categories.map((c: any, i: number) => (
+            {categories.filter((c: any) => ['door-hardware', 'cabinet-hardware', 'wardrobe-kitchen-hardware', 'kitchen-appliances'].includes(c.slug)).map((c: any, i: number) => (
               <Reveal key={c.id} delay={i * 50}>
                 <Link to={`/category/${c.slug}`} className="group block relative rounded-2xl overflow-hidden aspect-[4/3] bg-warm border border-gray-100" data-testid={`category-tile-${c.slug}`}>
                   {c.image_url && <img src={c.image_url} alt={c.name} loading="lazy" className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />}
