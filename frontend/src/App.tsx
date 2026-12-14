@@ -16,7 +16,6 @@ import Categories from '@/pages/Categories'
 import CategoryProducts from '@/pages/CategoryProducts'
 import Search from '@/pages/Search'
 import Deals from '@/pages/Deals'
-import About from '@/pages/About'
 import Contact from '@/pages/Contact'
 import Cart from '@/pages/Cart'
 import Checkout from '@/pages/Checkout'
@@ -77,7 +76,6 @@ export default function App() {
         <Route path="category/:slug" element={<CategoryProducts />} />
         <Route path="search" element={<Search />} />
         <Route path="deals" element={<Deals />} />
-        <Route path="about" element={<About />} />
         <Route path="contact" element={<Contact />} />
         <Route path="cart" element={<Cart />} />
         <Route path="checkout" element={<Checkout />} />
