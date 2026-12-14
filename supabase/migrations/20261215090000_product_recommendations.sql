@@ -18,6 +18,9 @@ create index if not exists product_recommendations_source_idx
 
 alter table public.product_recommendations enable row level security;
 
+grant select on public.product_recommendations to anon, authenticated;
+grant insert, update, delete on public.product_recommendations to authenticated;
+
 drop policy if exists product_recommendations_public_read on public.product_recommendations;
 create policy product_recommendations_public_read
   on public.product_recommendations for select
