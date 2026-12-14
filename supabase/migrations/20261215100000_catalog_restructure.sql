@@ -108,9 +108,6 @@ where category_id = '4bf10d3c-9508-4921-b0e3-5d6943078942';
 -- Clear subcategory pointers for the remaining Door Locks and Locker products after their parent is normalized.
 update public.products
 set category_id = 'e7b12769-2d45-4d9e-a7d6-072d05d6618f', subcategory_id = null
-where category_id in (
-  'e7b12769-2d45-4d9e-a7d6-072d05d6618f',
-  'fad9e9c0-ca52-4a21-8ceb-7b81feb007d0'
-);
+where category_id = 'fad9e9c0-ca52-4a21-8ceb-7b81feb007d0';
 
 commit;
