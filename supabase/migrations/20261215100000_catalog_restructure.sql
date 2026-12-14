@@ -114,6 +114,9 @@ where category_id = '4bf10d3c-9508-4921-b0e3-5d6943078942'
   and name ilike '%chimney%';
 
 -- Keep the existing safe/locker product intact, but do not falsely classify it as door or cabinet hardware.
--- Its legacy Locker category is hidden from the four-category storefront; product data is retained.
+-- Leave it uncategorized so it remains available in All Products/search without a misleading category.
+update public.products
+set category_id = null, subcategory_id = null
+where category_id = 'fad9e9c0-ca52-4a21-8ceb-7b81feb007d0';
 
 commit;
