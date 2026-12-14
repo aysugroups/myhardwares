@@ -9,7 +9,7 @@ export function CategoryStrip() {
   const { data: categories = [], isLoading } = useQuery({ queryKey: ['categories'], queryFn: () => categoryService.list() })
 
   const primaryCategories = categories.filter((c: any) => ['door-hardware', 'cabinet-hardware', 'wardrobe-kitchen-hardware', 'kitchen-appliances'].includes(c.slug))
-  const displayCategories = primaryCategories.length === 4 ? primaryCategories : categories.slice(0, 4)
+  const displayCategories = primaryCategories
 
   return (
     <section className="container-x py-16 md:py-20">
@@ -22,11 +22,11 @@ export function CategoryStrip() {
       </Reveal>
 
       {isLoading ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">{Array.from({ length: 6 }).map((_, i) => <Skeleton key={i} className="aspect-[4/5]" />)}</div>
-      ) : categories.length === 0 ? (
-        <p className="text-ink-muted">Categories will appear here once added in the admin panel.</p>
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">{Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="aspect-[4/5]" />)}</div>
+      ) : displayCategories.length === 0 ? (
+        <p className="text-ink-muted">The updated hardware categories are being prepared.</p>
       ) : (
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
           {displayCategories.map((c: any, i: number) => (
             <Reveal key={c.id} delay={i * 60}>
               <Link to={`/category/${c.slug}`} className="group block relative rounded-2xl overflow-hidden aspect-[4/5] bg-warm border border-gray-100" data-testid={`category-card-${c.slug}`}>
