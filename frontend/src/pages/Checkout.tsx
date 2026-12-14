@@ -7,6 +7,7 @@ import { Seo } from '@/components/common/Seo'
 import { Button } from '@/components/ui/Button'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { AddressForm } from '@/components/account/AddressForm'
+import { CartRecommendations } from '@/components/cart/CartRecommendations'
 import { useCartStore } from '@/store/cartStore'
 import { useAuthStore } from '@/store/authStore'
 import { addressService } from '@/services/addressService'
@@ -317,6 +318,7 @@ export default function Checkout() {
                 ))}
               </div>
             </div>
+            <CartRecommendations />
           </div>
 
           {/* Summary + Pay */}
