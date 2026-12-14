@@ -11,6 +11,7 @@ import { useAuthStore } from '@/store/authStore'
 import { couponService } from '@/services/couponService'
 import { settingsService } from '@/services/settingsService'
 import { effectivePrice, formatINR } from '@/lib/utils'
+import { CartRecommendations } from '@/components/cart/CartRecommendations'
 
 export default function Cart() {
   const navigate = useNavigate()
@@ -76,6 +77,7 @@ export default function Cart() {
                 </div>
               </div>
             ))}
+            <CartRecommendations />
           </div>
 
           {/* Summary */}

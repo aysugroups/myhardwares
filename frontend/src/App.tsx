@@ -16,7 +16,6 @@ import Categories from '@/pages/Categories'
 import CategoryProducts from '@/pages/CategoryProducts'
 import Search from '@/pages/Search'
 import Deals from '@/pages/Deals'
-import About from '@/pages/About'
 import Contact from '@/pages/Contact'
 import Cart from '@/pages/Cart'
 import Checkout from '@/pages/Checkout'
@@ -46,6 +45,7 @@ import AdminCoupons from '@/pages/admin/AdminCoupons'
 import AdminBanners from '@/pages/admin/AdminBanners'
 import AdminAnalytics from '@/pages/admin/AdminAnalytics'
 import AdminSettings from '@/pages/admin/AdminSettings'
+import AdminRecommendations from '@/pages/admin/AdminRecommendations'
 
 export default function App() {
   const init = useAuthStore((s) => s.init)
@@ -77,7 +77,6 @@ export default function App() {
         <Route path="category/:slug" element={<CategoryProducts />} />
         <Route path="search" element={<Search />} />
         <Route path="deals" element={<Deals />} />
-        <Route path="about" element={<About />} />
         <Route path="contact" element={<Contact />} />
         <Route path="cart" element={<Cart />} />
         <Route path="checkout" element={<Checkout />} />
@@ -121,6 +120,7 @@ export default function App() {
         <Route path="banners" element={<AdminBanners />} />
         <Route path="analytics" element={<AdminAnalytics />} />
         <Route path="settings" element={<AdminSettings />} />
+        <Route path="recommendations" element={<AdminRecommendations />} />
       </Route>
     </Routes>
   )

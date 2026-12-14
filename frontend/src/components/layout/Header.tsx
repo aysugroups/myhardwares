@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Search, Heart, ShoppingBag, User, Menu, X, ChevronDown, Truck, Phone, ShieldCheck, Tag } from 'lucide-react'
+import { Search, Heart, ShoppingBag, User, Menu, X, ChevronDown, MoreHorizontal, Truck, Phone, ShieldCheck, Tag } from 'lucide-react'
 import { useQuery } from '@tanstack/react-query'
 import { useCartStore } from '@/store/cartStore'
 import { useAuthStore } from '@/store/authStore'
@@ -17,9 +17,7 @@ const NAV = [
   { label: 'Products', to: '/products' },
   { label: 'Categories', to: '/categories' },
   { label: 'Deals', to: '/deals' },
-  { label: 'About', to: '/about' },
-  { label: 'Contact', to: '/contact' },
-  { label: 'Track Order', to: '/track-order' },
+  { label: 'More', to: '#more' },
 ]
 
 export function Header() {
@@ -30,6 +28,7 @@ export function Header() {
   const [showSuggest, setShowSuggest] = useState(false)
   const [catOpen, setCatOpen] = useState(false)
   const [acctOpen, setAcctOpen] = useState(false)
+  const [moreOpen, setMoreOpen] = useState(false)
   const count = useCartStore((s) => s.count())
   const setCartOpen = useUIStore((s) => s.setCartOpen)
   const menuOpen = useUIStore((s) => s.menuOpen)
@@ -227,11 +226,18 @@ export function Header() {
                 )}
               </AnimatePresence>
             </div>
-            {NAV.map((n) => (
+            {NAV.filter((n) => n.label !== 'More').map((n) => (
               <Link key={n.to} to={n.to} className="px-4 py-3 text-sm font-medium text-ink-muted hover:text-brand transition-colors" data-testid={`nav-${n.label.toLowerCase().replace(' ', '-')}`}>
                 {n.label}
               </Link>
             ))}
+            <div className="relative" onMouseEnter={() => setMoreOpen(true)} onMouseLeave={() => setMoreOpen(false)}>
+              <button onClick={() => setMoreOpen((v) => !v)} className="flex items-center gap-1.5 px-4 py-3 text-sm font-medium text-ink-muted hover:text-brand" aria-expanded={moreOpen}>More <MoreHorizontal className="w-4 h-4" /></button>
+              <AnimatePresence>{moreOpen && <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }} className="absolute right-0 top-full w-48 bg-white rounded-2xl shadow-dropdown border border-gray-100 p-2 z-50">
+                <Link to="/contact" className="block px-3 py-2 rounded-xl hover:bg-warm text-sm">Contact</Link>
+                <Link to="/track-order" className="block px-3 py-2 rounded-xl hover:bg-warm text-sm">Track Order</Link>
+              </motion.div>}</AnimatePresence>
+            </div>
           </div>
         </nav>
       </div>
@@ -293,16 +299,13 @@ function MobileMenu({ open, onClose, categories, user, logout }: any) {
               </button>
             </div>
             <div className="p-4 space-y-1 flex-1">
-              {NAV.map((n) => (
-                <Link
-                  key={n.to}
-                  to={n.to}
-                  onClick={onClose}
-                  className="block px-3.5 py-3 rounded-xl hover:bg-warm font-medium text-ink min-h-[44px] flex items-center"
-                >
-                  {n.label}
-                </Link>
+              {NAV.filter((n) => n.label !== 'More').map((n) => (
+                <Link key={n.to} to={n.to} onClick={onClose} className="block px-3.5 py-3 rounded-xl hover:bg-warm font-medium text-ink min-h-[44px] flex items-center">{n.label}</Link>
               ))}
+              <div className="h-px bg-line my-3" />
+              <p className="px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-ink-muted">More</p>
+              <Link to="/contact" onClick={onClose} className="block px-3.5 py-3 rounded-xl hover:bg-warm font-medium text-ink">Contact</Link>
+              <Link to="/track-order" onClick={onClose} className="block px-3.5 py-3 rounded-xl hover:bg-warm font-medium text-ink">Track Order</Link>
               <div className="h-px bg-line my-3" />
               <p className="px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-ink-muted">Categories</p>
               {categories.map((c: any) => (

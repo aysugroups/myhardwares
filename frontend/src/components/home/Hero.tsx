@@ -18,7 +18,7 @@ export function Hero() {
         >
           <span className="chip bg-brand-light text-brand font-semibold mb-5"><Sparkles className="w-3.5 h-3.5" /> Premium Hardware, Delivered</span>
           <h1 className="font-heading font-bold text-3xl sm:text-5xl lg:text-6xl leading-[1.1] sm:leading-[1.05] tracking-tight text-ink">
-            Hardware that feels <span className="text-brand">expensive</span>, priced to trust.
+            The Brightest Deals in Online Hardware
           </h1>
           <p className="text-ink-muted text-base sm:text-lg mt-4 sm:mt-6 max-w-lg">
             Locks, fittings, kitchen &amp; architectural hardware and pro tools — curated for durability and finish. Shop a showroom-grade collection online.

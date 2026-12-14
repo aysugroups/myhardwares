@@ -66,14 +66,11 @@ export function Footer() {
             <li><Link to="/products" className="hover:text-brand">All Products</Link></li>
             <li><Link to="/categories" className="hover:text-brand">Categories</Link></li>
             <li><Link to="/deals" className="hover:text-brand">Deals</Link></li>
-            <li><Link to="/track-order" className="hover:text-brand">Track Order</Link></li>
           </ul>
         </div>
         <div>
           <h4 className="font-heading font-semibold mb-4">Company</h4>
           <ul className="space-y-2.5 text-sm text-ink-muted">
-            <li><Link to="/about" className="hover:text-brand">About Us</Link></li>
-            <li><Link to="/contact" className="hover:text-brand">Contact</Link></li>
             <li><Link to="/privacy" className="hover:text-brand">Privacy Policy</Link></li>
             <li><Link to="/terms" className="hover:text-brand">Terms &amp; Conditions</Link></li>
             <li><Link to="/shipping" className="hover:text-brand">Shipping Policy</Link></li>
@@ -81,6 +78,11 @@ export function Footer() {
           </ul>
         </div>
         <div>
+          <h4 className="font-heading font-semibold mb-4">More</h4>
+          <ul className="space-y-2.5 text-sm text-ink-muted mb-6">
+            <li><Link to="/contact" className="hover:text-brand">Contact</Link></li>
+            <li><Link to="/track-order" className="hover:text-brand">Track Order</Link></li>
+          </ul>
           <h4 className="font-heading font-semibold mb-4">Get in touch</h4>
           <ul className="space-y-2.5 text-sm text-ink-muted">
             <li className="flex items-center gap-2">
