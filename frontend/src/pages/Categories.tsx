@@ -10,6 +10,8 @@ import { LayoutGrid } from 'lucide-react'
 
 export default function Categories() {
   const { data: categories = [], isLoading } = useQuery({ queryKey: ['categories'], queryFn: () => categoryService.list() })
+  const primaryCategories = categories.filter((c: any) => ['door-hardware', 'cabinet-hardware', 'wardrobe-kitchen-hardware', 'kitchen-appliances'].includes(c.slug))
+  const displayCategories = primaryCategories.length === 4 ? primaryCategories : categories.slice(0, 4)
   return (
     <>
       <Seo title="All Categories" />
@@ -24,7 +26,7 @@ export default function Categories() {
           <EmptyState icon={LayoutGrid} title="No categories yet" description="Categories added in the admin panel will appear here." />
         ) : (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
-            {categories.filter((c: any) => ['door-hardware', 'cabinet-hardware', 'wardrobe-kitchen-hardware', 'kitchen-appliances'].includes(c.slug)).map((c: any, i: number) => (
+            {displayCategories.map((c: any, i: number) => (
               <Reveal key={c.id} delay={i * 50}>
                 <Link to={`/category/${c.slug}`} className="group block relative rounded-2xl overflow-hidden aspect-[4/3] bg-warm border border-gray-100" data-testid={`category-tile-${c.slug}`}>
                   {c.image_url && <img src={c.image_url} alt={c.name} loading="lazy" className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />}
