@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [feature/catalog-homepage-cart-recommendations]
+    branches: [main, feature/catalog-homepage-cart-recommendations]
 
 permissions:
   contents: read
