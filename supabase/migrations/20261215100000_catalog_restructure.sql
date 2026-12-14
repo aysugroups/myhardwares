@@ -67,8 +67,8 @@ where not exists (
   where s.category_id = c.id and s.slug = v.slug
 );
 
--- Move products from legacy categories to the new four parent categories.
--- Keep unclassified Door Locks / Locker items under Door Hardware without guessing a subcategory.
+-- Reassign products using their existing category and clear product-name signals.
+-- Ambiguous products remain in the correct parent category without a guessed subcategory.
 update public.products
 set category_id = 'e7b12769-2d45-4d9e-a7d6-072d05d6618f',
     subcategory_id = (select id from public.subcategories where category_id='e7b12769-2d45-4d9e-a7d6-072d05d6618f' and slug='rim-locks' limit 1)
@@ -76,7 +76,13 @@ where category_id = '467dbb36-7232-4ced-b630-8a831523e8ca';
 
 update public.products
 set category_id = 'e7b12769-2d45-4d9e-a7d6-072d05d6618f',
-    subcategory_id = (select id from public.subcategories where category_id='e7b12769-2d45-4d9e-a7d6-072d05d6618f' and slug='mortise-locks' limit 1)
+    subcategory_id = case
+      when name ilike '%mortice lock%' or name ilike '%mortise lock%'
+        then (select id from public.subcategories where category_id='e7b12769-2d45-4d9e-a7d6-072d05d6618f' and slug='mortise-locks' limit 1)
+      when name ilike '%door handle%'
+        then (select id from public.subcategories where category_id='e7b12769-2d45-4d9e-a7d6-072d05d6618f' and slug='door-handles' limit 1)
+      else null
+    end
 where category_id = '3f321160-3ba5-4ae2-8162-7f5b7f1a1b07';
 
 update public.products
@@ -91,23 +97,23 @@ where category_id = 'afef8f05-babf-4672-9934-7640618c4f21';
 
 update public.products
 set category_id = '4bf10d3c-9508-4921-b0e3-5d6943078942',
-    subcategory_id = (
-      select id from public.subcategories
-      where category_id='4bf10d3c-9508-4921-b0e3-5d6943078942'
-        and slug = case when name ilike '%telescopic%' then 'telescopic-channels' else 'drawer-channels' end
-      limit 1
-    )
+    subcategory_id = case
+      when name ilike '%telescopic%' then
+        (select id from public.subcategories where category_id='4bf10d3c-9508-4921-b0e3-5d6943078942' and slug='telescopic-channels' limit 1)
+      when name ilike '%ball bearing slide%' then
+        (select id from public.subcategories where category_id='4bf10d3c-9508-4921-b0e3-5d6943078942' and slug='drawer-channels' limit 1)
+      else null
+    end
 where category_id = '4f228c96-3ee7-47fd-b2cf-5de4be7395d5';
 
--- The existing Kitchen Hardware product is a kitchen chimney (Aldina Auto clean 90).
+-- Move the existing chimney product into Kitchen Appliances.
 update public.products
 set category_id = 'e7f509d8-5b39-445d-8199-fe3bc8886371',
     subcategory_id = (select id from public.subcategories where category_id='e7f509d8-5b39-445d-8199-fe3bc8886371' and slug='kitchen-chimneys' limit 1)
-where category_id = '4bf10d3c-9508-4921-b0e3-5d6943078942';
+where category_id = '4bf10d3c-9508-4921-b0e3-5d6943078942'
+  and name ilike '%chimney%';
 
--- Clear subcategory pointers for the remaining Door Locks and Locker products after their parent is normalized.
-update public.products
-set category_id = 'e7b12769-2d45-4d9e-a7d6-072d05d6618f', subcategory_id = null
-where category_id = 'fad9e9c0-ca52-4a21-8ceb-7b81feb007d0';
+-- Keep the existing safe/locker product intact, but do not falsely classify it as door or cabinet hardware.
+-- Its legacy Locker category is hidden from the four-category storefront; product data is retained.
 
 commit;
