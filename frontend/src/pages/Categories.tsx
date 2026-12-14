@@ -11,7 +11,7 @@ import { LayoutGrid } from 'lucide-react'
 export default function Categories() {
   const { data: categories = [], isLoading } = useQuery({ queryKey: ['categories'], queryFn: () => categoryService.list() })
   const primaryCategories = categories.filter((c: any) => ['door-hardware', 'cabinet-hardware', 'wardrobe-kitchen-hardware', 'kitchen-appliances'].includes(c.slug))
-  const displayCategories = primaryCategories.length === 4 ? primaryCategories : categories.slice(0, 4)
+  const displayCategories = primaryCategories
   return (
     <>
       <Seo title="All Categories" />
@@ -21,9 +21,9 @@ export default function Categories() {
           <p className="text-ink-muted mt-1">Find the right hardware, faster.</p>
         </Reveal>
         {isLoading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">{Array.from({ length: 8 }).map((_, i) => <Skeleton key={i} className="aspect-[4/3]" />)}</div>
-        ) : categories.length === 0 ? (
-          <EmptyState icon={LayoutGrid} title="No categories yet" description="Categories added in the admin panel will appear here." />
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">{Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="aspect-[4/3]" />)}</div>
+        ) : displayCategories.length === 0 ? (
+          <EmptyState icon={LayoutGrid} title="Categories are being prepared" description="The updated hardware categories will appear here shortly." />
         ) : (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
             {displayCategories.map((c: any, i: number) => (
