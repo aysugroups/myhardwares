@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { toast } from 'sonner'
 import {
   LayoutDashboard, ShoppingCart, Package, LayoutGrid, Tag as TagIcon, Boxes,
-  Users, Star, Ticket, Image, BarChart3, Settings, Bell, LogOut, Menu, X, ExternalLink,
+  Users, Star, Ticket, Image, BarChart3, Settings, Bell, LogOut, Menu, X, ExternalLink, Sparkles,
 } from 'lucide-react'
 import { useAuthStore } from '@/store/authStore'
 import { notificationService } from '@/services/notificationService'
@@ -25,6 +25,7 @@ const NAV = [
   { to: '/admin/banners', label: 'Banners', icon: Image },
   { to: '/admin/analytics', label: 'Analytics', icon: BarChart3 },
   { to: '/admin/settings', label: 'Settings', icon: Settings },
+  { to: '/admin/recommendations', label: 'Recommendations', icon: Sparkles },
 ]
 
 export function AdminLayout() {
