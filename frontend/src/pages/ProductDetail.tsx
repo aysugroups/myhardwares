@@ -9,6 +9,7 @@ import { Rating } from '@/components/ui/Rating'
 import { PriceTag } from '@/components/common/PriceTag'
 import { Button } from '@/components/ui/Button'
 import { ProductGrid } from '@/components/product/ProductGrid'
+import { ProductRecommendations } from '@/components/product/ProductRecommendations'
 import { Reveal } from '@/components/common/Reveal'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { EmptyState } from '@/components/ui/EmptyState'
@@ -200,6 +201,8 @@ export default function ProductDetail() {
             )}
           </div>
         </div>
+
+        <ProductRecommendations productId={product.id} />
 
         {related.length > 0 && (
           <section className="mt-10">
