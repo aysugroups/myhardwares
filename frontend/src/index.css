@@ -303,3 +303,7 @@ h1, h2, h3, h4, h5, h6 {
   .festive-showcase__copy p { margin-left:auto; margin-right:auto; }
 }
 @media (prefers-reduced-motion:reduce) { .festive-showcase__garland span,.festive-showcase__tree-light { animation:none; } }
+
+.holiday-mini-garland { position:relative; z-index:59; display:flex; justify-content:center; align-items:center; gap:clamp(18px,5vw,64px); min-height:30px; padding:3px 12px; background:#f7ead2; border-bottom:1px solid rgba(120,45,36,.12); color:#8d3431; font-size:14px; }
+.holiday-mini-garland span:nth-child(3n) { color:#b77b28; }
+@media (max-width:640px) { .holiday-mini-garland { gap:clamp(10px,4vw,22px); font-size:12px; min-height:26px; } }
