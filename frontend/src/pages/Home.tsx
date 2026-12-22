@@ -9,6 +9,49 @@ import { PromoBanner } from '@/components/home/PromoBanner'
 import { TrustedBrands } from '@/components/home/TrustedBrands'
 import { Reveal } from '@/components/common/Reveal'
 
+function FestiveShowcase() {
+  return (
+    <section className="festive-showcase" aria-label="Christmas celebration">
+      <div className="festive-showcase__garland" aria-hidden="true"><span /><span /><span /><span /><span /><span /><span /><span /><span /></div>
+      <div className="container-x festive-showcase__inner">
+        <div className="festive-showcase__scene" aria-hidden="true">
+          <span className="festive-showcase__moon">✦</span>
+          <span className="festive-showcase__tree-star">★</span>
+          <div className="festive-showcase__tree">
+            <i className="festive-showcase__tree-layer festive-showcase__tree-layer--one" />
+            <i className="festive-showcase__tree-layer festive-showcase__tree-layer--two" />
+            <i className="festive-showcase__tree-layer festive-showcase__tree-layer--three" />
+            <i className="festive-showcase__tree-trunk" />
+            <b className="festive-showcase__ornament festive-showcase__ornament--a" />
+            <b className="festive-showcase__ornament festive-showcase__ornament--b" />
+            <b className="festive-showcase__ornament festive-showcase__ornament--c" />
+            <b className="festive-showcase__ornament festive-showcase__ornament--d" />
+            <b className="festive-showcase__tree-light festive-showcase__tree-light--a" />
+            <b className="festive-showcase__tree-light festive-showcase__tree-light--b" />
+            <b className="festive-showcase__tree-light festive-showcase__tree-light--c" />
+          </div>
+          <span className="festive-showcase__santa">🎅</span>
+          <span className="festive-showcase__gift festive-showcase__gift--one">🎁</span>
+          <span className="festive-showcase__gift festive-showcase__gift--two">🎁</span>
+          <span className="festive-showcase__lamp festive-showcase__lamp--one">🪔</span>
+          <span className="festive-showcase__lamp festive-showcase__lamp--two">🪔</span>
+          <span className="festive-showcase__bell">🔔</span>
+          <span className="festive-showcase__snowflake festive-showcase__snowflake--one">❄</span>
+          <span className="festive-showcase__snowflake festive-showcase__snowflake--two">✧</span>
+        </div>
+        <div className="festive-showcase__copy">
+          <span className="festive-showcase__eyebrow"><span>✦</span> SEASON OF JOY · 2026 / 27 <span>✦</span></span>
+          <h2>Make your home<br /><em>merry & bright.</em></h2>
+          <p>From little finishing touches to the details that make a house feel like home, celebrate the season with a fresh touch of joy.</p>
+          <div className="festive-showcase__chips"><span>🎄 Christmas magic</span><span>✨ New year sparkle</span><span>🪔 Warm wishes</span></div>
+          <Link to="/products" className="festive-showcase__cta">Explore the festive edit <ArrowRight className="w-4 h-4" /></Link>
+        </div>
+      </div>
+      <div className="festive-showcase__floor" aria-hidden="true" />
+    </section>
+  )
+}
+
 function FestiveEdit() {
   return (
     <section className="festive-edit" aria-label="Christmas and New Year collection">
@@ -34,7 +77,7 @@ function FestiveEdit() {
 export default function Home() {
   return (
     <>
-      <Seo /><Hero /><FestiveEdit /><CategoryStrip />
+      <Seo /><Hero /><FestiveShowcase /><FestiveEdit /><CategoryStrip />
       <ProductRail eyebrow="Handpicked" title="Featured Products" query={{ featured: true }} queryKey="featured" />
       <ProductRail eyebrow="Most loved" title="Best Sellers" query={{ bestSeller: true, sort: 'popularity' }} queryKey="bestsellers" />
       <ProductRail eyebrow="Just landed" title="New Arrivals" query={{ newArrival: true, sort: 'newest' }} queryKey="newarrivals" />
