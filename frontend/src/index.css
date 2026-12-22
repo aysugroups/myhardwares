@@ -116,3 +116,97 @@ h1, h2, h3, h4, h5, h6 {
   }
   .reveal { opacity: 1; transform: none; }
 }
+
+
+/* MY HARDWARES — Christmas & New Year 2027 seasonal storefront */
+.holiday-ribbon {
+  position: relative;
+  z-index: 60;
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 7px 16px;
+  background: #101e2a;
+  color: rgba(255,255,255,.78);
+  font-size: 10px;
+  letter-spacing: .16em;
+  text-align: center;
+}
+.holiday-ribbon strong { color: #fff; font-weight: 700; letter-spacing: .04em; }
+.holiday-ribbon__year { color: #ff9a62; font-weight: 800; letter-spacing: .12em; }
+.holiday-ribbon__sparkle { color: #ff8a4c; font-size: 13px; }
+.holiday-ribbon__dot { color: #ff8a4c; }
+.winter-snow { position: fixed; inset: 0; z-index: 55; overflow: hidden; pointer-events: none; }
+.winter-snow__flake {
+  position: absolute;
+  top: -12px;
+  display: block;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 7px rgba(255,255,255,.75);
+  animation-name: winter-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes winter-fall {
+  0% { transform: translate3d(0,-12px,0); }
+  50% { transform: translate3d(18px,52vh,0); }
+  100% { transform: translate3d(-10px,105vh,0); }
+}
+.holiday-hero {
+  isolation: isolate;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 80% 20%, rgba(255,132,77,.18), transparent 34%),
+    radial-gradient(ellipse at 10% 90%, rgba(92,145,174,.18), transparent 36%),
+    linear-gradient(125deg, #101d29 0%, #182d3a 54%, #243d48 100%);
+}
+.holiday-hero__glow { position: absolute; border-radius: 9999px; filter: blur(70px); pointer-events: none; }
+.holiday-hero__glow--one { width: 260px; height: 260px; right: 8%; top: 8%; background: rgba(255,112,55,.12); }
+.holiday-hero__glow--two { width: 300px; height: 300px; left: 28%; bottom: -30%; background: rgba(160,205,220,.09); }
+.holiday-hero__ornament { position: absolute; color: rgba(255,255,255,.24); pointer-events: none; }
+.holiday-hero__ornament--one { top: 12%; right: 8%; font-size: 34px; }
+.holiday-hero__ornament--two { bottom: 13%; left: 4%; font-size: 26px; }
+.holiday-kicker {
+  display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(255,255,255,.2);
+  border-radius: 999px; padding: 8px 13px; color: #ffd0b8; background: rgba(255,255,255,.07);
+  font-size: 10px; font-weight: 700; letter-spacing: .15em;
+}
+.holiday-eyebrow { color: #ff9a69; font-size: 12px; font-weight: 700; letter-spacing: .19em; text-transform: uppercase; margin-bottom: 12px; }
+.holiday-title-accent { color: #ff9a69; }
+.holiday-button { display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; padding: 13px 23px; background: #ff6b2c; color: white; font-weight: 700; box-shadow: 0 12px 30px rgba(255,107,44,.2); transition: transform .25s, background .25s; }
+.holiday-button:hover { background: #ff7c43; transform: translateY(-2px); }
+.holiday-button-secondary { display: inline-flex; align-items: center; gap: 10px; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 13px 23px; color: white; font-weight: 600; background: rgba(255,255,255,.04); transition: background .25s, border-color .25s; }
+.holiday-button-secondary:hover { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.65); }
+.holiday-newyear-note { display: flex; align-items: center; gap: 11px; color: rgba(255,255,255,.5); font-size: 9px; letter-spacing: .18em; }
+.holiday-newyear-note strong { color: #ffd1b9; font-size: 11px; letter-spacing: .16em; }
+.holiday-newyear-note__line { width: 28px; height: 1px; background: #ff8a55; }
+.holiday-image-frame { position: relative; max-width: 500px; margin: 0 auto; aspect-ratio: 4/4.35; overflow: hidden; border: 1px solid rgba(255,255,255,.24); border-radius: 28px; background: #30434b; box-shadow: 0 30px 80px rgba(0,0,0,.28); }
+.holiday-image-frame > img { filter: saturate(.82); }
+.holiday-image-vignette { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12,24,32,.02) 45%, rgba(12,24,32,.82) 100%); }
+.holiday-image-caption { position: absolute; left: 26px; right: 26px; bottom: 26px; display: grid; gap: 7px; }
+.holiday-image-caption span { color: #ffb18b; font-size: 9px; font-weight: 800; letter-spacing: .2em; }
+.holiday-image-caption strong { color: white; font-family: 'Outfit',sans-serif; font-size: clamp(18px,2.3vw,25px); line-height: 1.2; }
+.holiday-image-star { position: absolute; color: #fff1dc; text-shadow: 0 0 18px rgba(255,255,255,.8); }
+.holiday-image-star--one { top: 12%; right: 12%; font-size: 30px; }
+.holiday-image-star--two { top: 25%; left: 9%; font-size: 19px; }
+.holiday-floating-card { position: absolute; align-items: center; gap: 12px; padding: 13px 16px; border: 1px solid rgba(255,255,255,.6); border-radius: 16px; background: rgba(255,255,255,.94); color: #182b36; box-shadow: 0 15px 40px rgba(0,0,0,.18); backdrop-filter: blur(12px); }
+.holiday-floating-card--top { top: 12%; left: -24px; }
+.holiday-floating-card--bottom { right: -16px; bottom: 13%; }
+.holiday-floating-card__icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 12px; background: #fff0e8; color: #f36c31; font-size: 22px; }
+.holiday-floating-card small, .holiday-floating-card strong { display: block; }
+.holiday-floating-card small { color: #7c8790; font-size: 8px; font-weight: 800; letter-spacing: .12em; }
+.holiday-floating-card strong { margin-top: 3px; font-size: 12px; }
+.holiday-floating-card__rating { color: #e99a43; font-size: 12px; letter-spacing: 2px; }
+.holiday-hero__bottom-rule { height: 3px; background: linear-gradient(90deg, #ff6b2c, #ffd1a8, #fff, #ff6b2c); opacity: .85; }
+@media (max-width: 640px) {
+  .holiday-ribbon { gap: 6px; font-size: 8px; letter-spacing: .08em; flex-wrap: wrap; }
+  .holiday-hero__ornament--one { right: 5%; top: 5%; }
+  .holiday-floating-card--top { left: -7px; }
+  .holiday-floating-card--bottom { right: -6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .winter-snow__flake { animation: none; display: none; }
+}
