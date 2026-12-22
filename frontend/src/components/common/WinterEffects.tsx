@@ -18,6 +18,9 @@ export function WinterEffects() {
         <strong>Christmas Cheer, New Year Beginnings</strong><span className="holiday-ribbon__year">2027</span>
         <span className="holiday-ribbon__sparkle" aria-hidden="true">✦</span>
       </div>
+      <div className="holiday-mini-garland" aria-hidden="true">
+        <span>🎄</span><span>🔔</span><span>✦</span><span>🎅</span><span>✧</span><span>🪔</span><span>🎁</span><span>✦</span><span>🎄</span>
+      </div>
       {!reducedMotion && <>
         <div className="holiday-lights" aria-hidden="true"><span className="holiday-lights__wire" />
           {lights.map((light) => <span key={light.id} className="holiday-lights__bulb" style={{ left: (light.id / 17 * 100) + '%', backgroundColor: light.color, animationDelay: light.delay + 's' }} />)}
