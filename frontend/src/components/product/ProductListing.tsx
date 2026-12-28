@@ -47,9 +47,10 @@ export function ProductListing({
   const minPrice = params.get('min') ? Number(params.get('min')) : undefined
   const maxPrice = params.get('max') ? Number(params.get('max')) : undefined
   const inStock = params.get('instock') === '1'
+  const onSale = params.get('sale') === '1'
   const minRating = params.get('rating') ? Number(params.get('rating')) : undefined
 
-  const query: ProductQuery = { ...base, categorySlug, brandId, sort, page, pageSize: PAGE_SIZE, minPrice, maxPrice, inStock: inStock || base.inStock, minRating }
+  const query: ProductQuery = { ...base, categorySlug, brandId, sort, page, pageSize: PAGE_SIZE, minPrice, maxPrice, inStock: inStock || base.inStock, minRating, onSale }
 
   const { data, isLoading } = useQuery({ queryKey: ['products', query], queryFn: () => productService.list(query) })
   const { data: brands = [] } = useQuery({ queryKey: ['brands'], queryFn: () => brandService.list() })
@@ -66,7 +67,7 @@ export function ProductListing({
     setParams(next)
   }
   const clearAll = () => setParams(new URLSearchParams())
-  const activeFilters = useMemo(() => ['brand', 'category', 'min', 'max', 'instock', 'rating'].filter((k) => params.get(k)).length, [params])
+  const activeFilters = useMemo(() => ['brand', 'category', 'min', 'max', 'instock', 'rating', 'sale'].filter((k) => params.get(k)).length, [params])
 
   const Filters = () => (
     <div className="space-y-6" data-testid="filters">
@@ -106,6 +107,10 @@ export function ProductListing({
           <button key={r} onClick={() => setParam('rating', minRating === r ? '' : String(r))} className={`block text-sm ${minRating === r ? 'text-brand font-semibold' : 'text-ink-muted hover:text-ink'}`}>{r}★ &amp; up</button>
         ))}
       </div>
+      <label className="flex items-center gap-2 text-sm cursor-pointer">
+        <input type="checkbox" checked={onSale} onChange={(e) => setParam('sale', e.target.checked ? '1' : '')} className="accent-brand w-4 h-4" data-testid="filter-sale" />
+        On offer only
+      </label>
       <label className="flex items-center gap-2 text-sm cursor-pointer">
         <input type="checkbox" checked={inStock} onChange={(e) => setParam('instock', e.target.checked ? '1' : '')} className="accent-brand w-4 h-4" data-testid="filter-instock" />
         In stock only
