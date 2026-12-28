@@ -9,7 +9,7 @@ const CATEGORY_VISUALS = [
   { match: /door/i, image: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=90', kicker: 'A STRONG FIRST IMPRESSION', title: 'Doors, made to stand out.' },
   { match: /lock|security/i, image: 'https://images.unsplash.com/photo-1558008258-3256797b43f3?auto=format&fit=crop&w=1800&q=90', kicker: 'SECURITY MEETS DESIGN', title: 'Every detail. Locked in.' },
   { match: /plywood|board|timber/i, image: 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1800&q=90', kicker: 'THE FOUNDATION OF GREAT SPACES', title: 'Build beautifully. Build better.' },
-  { match: /kitchen|chimney|hob|appliance/i, image: 'https://images.unsplash.com/photo-160 kitchen?auto=format&fit=crop&w=1800&q=90', kicker: 'MADE FOR MODERN LIVING', title: 'A better kitchen starts here.' },
+  { match: /kitchen|chimney|hob|appliance/i, image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=90', kicker: 'MADE FOR MODERN LIVING', title: 'A better kitchen starts here.' },
   { match: /hardware|handle|hinge|fitting|cabinet|wardrobe/i, image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=90', kicker: 'THE FINISH IS IN THE DETAILS', title: 'Small details. Big difference.' },
 ]
 const FALLBACK_VISUAL = { image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=90', kicker: 'THE MY HARDWARES EDIT', title: 'Designed for everyday living.' }
